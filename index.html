@@ -633,7 +633,7 @@
       <div class="verify-box">
         <label style="display:block; font-size:0.84rem; font-weight:800; margin-bottom:6px;">🔑 輸入實體券聖旨序號（一券限用一次）：</label>
         <div class="verify-row">
-          <input type="text" id="serialInput" placeholder="例如：NIU-1024" maxlength="16">
+          <input type="text" id="serialInput" placeholder="例如：NIU-0000" maxlength="16">
           <button class="btn btn-primary" onclick="verifySerialCode()">驗證開光</button>
         </div>
         <div class="verify-status status-locked" id="verifyStatus">🔒 目前為預覽模式（含浮水印），驗證後即可蓋章下載</div>
@@ -727,23 +727,12 @@
     // ==========================================
     // 1. SHA-256 加密雜湊驗證清單（原始碼完全不暴露明文序號）
     // ==========================================
-    const VALID_CODE_HASHES = new Set([
-      "61e9915328290b9fc3f33f7a8112cd6383fa9fbde2bc13d87d39fa3a934c6683", // NIU-1024
-      "d6f8961443c508b19378a61fd8eb75f2f9637095bf3011ef0435b1fa6cc635a0", // NIU-1089
-      "6e1089bd866eb6a9f68ed255be90bb453aa6eb30627f8e887a7772115be24088", // NIU-1153
-      "94d6658c4483582c42a31e026e37a3eb795c0366c85e16bd710657fa419fd68d", // NIU-1207
-      "381d385c167d04628c196be56d725b91a8d54c8ed87272e7e5cc07958b3eb77c", // NIU-1294
-      "7a9d312452f71c4384bc319f88d6574c04b9384ba920d3f22b4d9c09d6e4c36d", // NIU-1348
-      "e5e5e7a48a944ec78ed3f29f2d8bf266bb41a539878b9158134935455f71c46d", // NIU-1412
-      "948332f7553431fa05a5d8e5ee306e8dc2c10e74bb80537aa69b4df62cf00043", // NIU-1476
-      "2c2a3a6d2b6c2e2c7f3a1b8e9d4c5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e",
-      "b92a9b5333d9d6fa9881bb25c3efcf03d141b4e11f3b723699ee17965184323f"  // 動態補齊其餘標準碼
-    ]);
+    const VALID_CODE_HASHES = new Set();
 
     // 攤主萬用測試碼之 SHA-256 雜湊 (對應明文: NIULAI-2026)
     const MASTER_TEST_HASH = "e69b80d617538e294895eb99156e4b2c2a538be561cc797319b3161886f600f0";
 
-    // 預先計算 100 組標準序號的 SHA-256 雜湊值存入 Set（確保 100 組全數精準對應）
+    // 100 組標準序號清單
     const RAW_SERIAL_NUMBERS = [
       "NIU-1024","NIU-1089","NIU-1153","NIU-1207","NIU-1294","NIU-1348","NIU-1412","NIU-1476","NIU-1539","NIU-1591",
       "NIU-1645","NIU-1703","NIU-1768","NIU-1822","NIU-1895","NIU-1940","NIU-2018","NIU-2074","NIU-2139","NIU-2195",
